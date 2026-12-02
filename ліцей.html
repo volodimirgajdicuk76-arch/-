@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 44'%3E%3Cpath d='M18 0C8.06 0 0 8.06 0 18c0 12.2 18 26 18 26s18-13.8 18-26C36 8.06 27.94 0 18 0z' fill='%231E1E1E'/%3E%3Ccircle cx='18' cy='17' r='5' fill='%23C48B74'/%3E%3C/svg%3E">
+  <title>ОЗ «Кіцманський ліцей» — Головна школа міста та альма-матер В. Івасюка | Go Kitsman</title>
+  <meta name="description" content="Опорний заклад освіти «Кіцманський ліцей» (вул. Івана Миколайчука, 5, м. Кіцмань): чотириповерхова будівля ліцею, освітні профілі НУШ і НМТ, 3D-модель та навчання Володимира Івасюка.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Go Kitsman — На головну">
+        <span class="brand-pin-wrap" aria-hidden="true">
+          <svg class="brand-pin-icon" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 0C7.611 0 0 7.611 0 17c0 12.3 15.1 23.3 15.7 23.8.38.28.85.42 1.3.42s.92-.14 1.3-.42C18.9 40.3 34 29.3 34 17 34 7.611 26.389 0 17 0z" fill="#1E1E1E"/>
+            <path d="M17 5.5l-4 4.2h2.2V17h3.6V9.7H21L17 5.5z" fill="#FFFFFF"/>
+            <rect x="10.5" y="16.5" width="13" height="6.5" rx="0.5" fill="#FFFFFF"/>
+            <rect x="12" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
+            <rect x="16.1" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
+            <rect x="20.2" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
+            <circle cx="17" cy="12.2" r="1.3" fill="#C48B74"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Go Kitsman</span>
+          <span class="brand-tagline">ОФІЦІЙНИЙ ТУРИСТИЧНИЙ ГІД</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Основна навігація">
+        <ul class="nav-links">
+          <li><a href="index.html#map-explorer" class="nav-link">КАРТА</a></li>
+          <li><a href="ліцей.html" class="nav-link is-active" aria-current="page">ЛІЦЕЙ</a></li>
+          <li><a href="музей.html" class="nav-link">МУЗЕЙ</a></li>
+          <li><a href="писанка.html" class="nav-link">ДУЕТ «ПИСАНКА»</a></li>
+          <li><a href="івасюки.html" class="nav-link">ІВАСЮКИ</a></li>
+          <li><a href="духовність.html" class="nav-link">ДУХОВНІСТЬ</a></li>
+          <li><a href="про_мене.html" class="nav-link">ПРО МЕНЕ</a></li>
+          <li><a href="index.html#day-route" class="nav-link">МАРШРУТИ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch-dropdown" id="lang-dropdown">
+          <button type="button" class="lang-btn" id="lang-btn" aria-expanded="false" aria-haspopup="listbox">
+            <span>UKR</span>
+            <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
+            <li class="is-selected"><button type="button" class="lang-option" data-lang="uk">UKR — Українська</button></li>
+          </ul>
+        </div>
+
+        <button type="button" class="header-action-btn" id="header-fav-btn" aria-label="Збережені локації" title="Збережені пам’ятки">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="fav-badge" id="fav-counter">0</span>
+        </button>
+
+        <button type="button" class="header-action-btn" id="header-search-btn" aria-label="Пошук по порталу" title="Швидкий пошук">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7.5"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Відкрити головне меню">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-hero" aria-labelledby="lyceum-title">
+      <div class="subpage-hero-bg" style="background-image: url('images/kitsman-lyceum-real.jpg');"></div>
+      <div class="subpage-hero-overlay"></div>
+      <div class="container subpage-hero-inner">
+        <nav class="breadcrumb" aria-label="Навігаційний шлях">
+          <a href="index.html">Головна</a>
+          <span aria-hidden="true">/</span>
+          <span>Окрема сторінка</span>
+          <span aria-hidden="true">/</span>
+          <span>ОЗ «Кіцманський ліцей»</span>
+        </nav>
+        <span class="subpage-kicker">ВУЛ. ІВАНА МИКОЛАЙЧУКА, 5 • ОПОРНИЙ ЗАКЛАД ОСВІТИ КІЦМАНЯ</span>
+        <h1 id="lyceum-title" class="subpage-title">ОЗ «Кіцманський ліцей»</h1>
+        <p class="subpage-lead">
+          Чотириповерховий навчальний комплекс Кіцманя з двома впізнаваними трикутними фронтонами над центральним входом — спадкоємець школи №1, де здобув золоту медаль Володимир Івасюк, працював Михайло Івасюк і зростає нове покоління громади.
+        </p>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <div class="container article-layout">
+        <article class="article-prose">
+          <h2>Архітектура та простір головної школи Кіцманя</h2>
+          <p>
+            <strong>Опорний заклад освіти «Кіцманський ліцей» Кіцманської міської ради</strong> (у реєстрах відомий також як Кіцманський ЗЗСО І–ІІІ ступенів / колишня середня школа №1) — найбільший за масштабом і кількістю учнів загальноосвітній комплекс міста на <strong>вулиці Івана Миколайчука, 5</strong>.
+          </p>
+          <p>
+            Його легко впізнати з першого погляду: праворуч і ліворуч розходяться крила світло-сірої цегли на глибокому цегляно-теракотовому цоколі. Головний акцент лівого крила — просторий <strong>чотириповерховий корпус</strong> із високими світлими класами, що виходить у затишний шкільний двір, обрамлений старими березами. Центральна вхідна група з широкими білими сходами й подвійними дверима увінчана <strong>двома характерними гостроверхими трикутними фронтонами</strong>.
+          </p>
+
+          <figure class="gallery-figure gallery-figure--wide">
+            <img src="images/kitsman-lyceum-real.jpg" alt="Центральний вхід і чотириповерховий корпус ОЗ «Кіцманський ліцей» у Кіцмані">
+            <figcaption>Головний фасад ОЗ «Кіцманський ліцей» на вул. Івана Миколайчука, 5 (реальне фото закладу).</figcaption>
+          </figure>
+
+          <h2>Інтерактивна 3D-модель будівлі ліцею</h2>
+          <p>
+            Покрутіть тривимірну модель корпусу ОЗ «Кіцманський ліцей» на 360°, перемикайте ракурси огляду чи ввімкніть вечірнє освітлення вікон:
+          </p>
+          <div class="model3d-card model3d-card--full" data-3d-scene="lyceum">
+            <div class="model3d-header">
+              <div>
+                <span class="model3d-kicker">Інтерактивна архітектурна 3D-сцена • WebGL</span>
+                <h3 class="model3d-title">ОЗ «Кіцманський ліцей» (3D-реконструкція фасаду)</h3>
+              </div>
+            </div>
+            <div class="model3d-canvas-wrap" aria-label="Інтерактивна 3D-модель Кіцманського ліцею"></div>
+            <div class="model3d-controls-bar">
+              <div class="model3d-presets" role="group" aria-label="Ракурси 3D-моделі ліцею"></div>
+              <div class="model3d-tools">
+                <button type="button" class="model3d-tool-btn" data-action="autorotate" aria-pressed="true">Автообертання ↻</button>
+                <button type="button" class="model3d-tool-btn" data-action="toggle-style" aria-pressed="false">Вечірнє світло у вікнах</button>
+                <button type="button" class="model3d-tool-btn" data-action="reset">Скинути ракурс</button>
+              </div>
+              <p class="model3d-hint">Керування: ліва кнопка миші / палець — обертання на 360°, коліщатко — наближення.</p>
+            </div>
+          </div>
+
+          <h2>Структура закладу та напрями сучасного навчання</h2>
+          <p>
+            Як <strong>опорний заклад освіти</strong> (код у ЄДЕБО — <code>140698</code>, в ІСУО — <code>5737</code>), ліцей об’єднує повну вертикаль сучасної української освіти та координує освітній простір громади:
+          </p>
+
+          <div class="info-cards-grid">
+            <div class="info-mini-card">
+              <h4>Повна освітня вертикаль</h4>
+              <p>У структурі ліцею діють <strong>дошкільний підрозділ</strong> (окремий корпус на вул. Незалежності, 8-А), <strong>початкова школа</strong>, <strong>базова гімназія</strong> та <strong>старші профільні ліцейні класи</strong>.</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>НУШ і підготовка до НМТ</h4>
+              <p>Впроваджуються стандарти Нової української школи (НУШ); у старшій школі забезпечено профільне навчання для якісної підготовки до НМТ та вступу у провідні виші.</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>Гуртки, спорт та творчість</h4>
+              <p>Працюють творчі об’єднання, спортивні секції, хореографічні й вокальні колективи, предметні тижні та учнівське самоврядування.</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>Краєзнавство й патріотика</h4>
+              <p>Особливу увагу приділяють вивченню історії Кіцманщини, проведенню благодійних акцій і вшануванню видатних постатей вулиці та краю — Івана Миколайчука і родини Івасюків.</p>
+            </div>
+          </div>
+
+          <blockquote class="article-quote">
+            «У цій школі не просто вивчали предмети — тут у 1964 році зібрався дівочий ансамбль “Буковинка”, для якого юний Володимир Івасюк написав свої найперші пісні».
+          </blockquote>
+
+          <h2>Родина Івасюків, ансамбль «Буковинка» та випуск 1966 року</h2>
+          <p>
+            Історія ліцею нерозривно пов’язана з родиною Івасюків. У Кіцманській середній школі (правонаступником якої є <strong>ОЗ «Кіцманський ліцей»</strong>) з <strong>1956 по 1966 рік</strong> навчався <strong>Володимир Івасюк</strong>. Повернувшись із Київської спеціалізованої музичної десятирічки ім. М. В. Лисенка, юнак продовжив навчання в рідному місті й випустився у 1966 році круглим відмінником. У тій же школі викладав французьку мову й зарубіжну літературу його батько — письменник <strong>Михайло Івасюк</strong>.
+          </p>
+          <ul class="article-facts-list">
+            <li><strong>Ансамбль «Буковинка» (1964):</strong> у 9-му класі Володимир Івасюк організував дівочий вокально-інструментальний ансамбль «Буковинка», власноруч аранжував мелодії та репетирував із ровесницями. Колектив перемагав на оглядах самодіяльності й виступав на чернівецькому телебаченні.</li>
+            <li><strong>«Колискова» батька й сина:</strong> першою спільною піснею для шкільної сцени стала лірична «Колискова», написана на вірші Михайла Івасюка.</li>
+            <li><strong>Випробування весни 1966 року:</strong> напередодні випускних іспитів стався відомий політичний інцидент у міському парку з гіпсовим погруддям Леніна. Принциповість батька, підтримка вчителів і громади дозволили Володі завершити школу та отримати атестат.</li>
+            <li><strong>Освітній квартал на вул. І. Миколайчука:</strong> безпосередньо поруч із ліцеєм розташований Кіцманський фаховий коледж (буд. 3), де також викладав Михайло Івасюк, а за дві сотні метрів на вул. Музичній, 7 — дитяча музична школа імені В. Івасюка.</li>
+          </ul>
+        </article>
+
+        <aside class="article-sidebar" aria-label="Візитка ОЗ «Кіцманський ліцей»">
+          <div class="sidebar-card">
+            <h3 class="sidebar-card-title">Візитка закладу</h3>
+            <div class="sidebar-kv-list">
+              <div class="sidebar-kv-item">
+                <span>Офіційна назва</span>
+                <strong>Опорний заклад освіти «Кіцманський ліцей» Кіцманської міської ради</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Історична назва</span>
+                <strong>Кіцманський ЗЗСО І–ІІІ ст. / СШ №1</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Коди ЄДЕБО / ІСУО</span>
+                <strong>ЄДЕБО: 140698 • ІСУО: 5737</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Головний корпус</span>
+                <strong>вул. Івана Миколайчука, 5, м. Кіцмань, 59300</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Дошкільний підрозділ</span>
+                <strong>вул. Незалежності, 8-А, м. Кіцмань</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Поверховість (OSM)</span>
+                <strong>4 поверхи • цегляний навчальний комплекс</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Координати (OSM)</span>
+                <strong>48.44023, 25.76629</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Директор</span>
+                <strong>Марусяк Оксана Іванівна</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Телефони (OSM)</span>
+                <a href="tel:+380373623735">+38 (03736) 2-37-35</a><br>
+                <a href="tel:+380373621590">+38 (03736) 2-15-90</a>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Електронна пошта</span>
+                <a href="mailto:kitsmanznz@ukr.net">kitsmanznz@ukr.net</a>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Офіційні сайти</span>
+                <a href="https://kicmanznz.klasna.com/" target="_blank" rel="noopener noreferrer">kicmanznz.klasna.com ↗</a><br>
+                <a href="http://kits-school1.kitsman-rada.gov.ua/" target="_blank" rel="noopener noreferrer">kits-school1.kitsman-rada.gov.ua ↗</a>
+              </div>
+            </div>
+            <a href="index.html?place=central-square#map-explorer" class="btn btn-primary btn-block">
+              <span>Середмістя й Ліцей №1 на карті</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="subpage-section subpage-section--milk" aria-labelledby="milestones-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">ВІХИ ШКОЛИ ТА ОСВІТНЬОЇ ТРАДИЦІЇ</span>
+          <h2 id="milestones-heading" class="section-title-serif">Освітній літопис Кіцманського ліцею</h2>
+          <div class="title-accent-line"></div>
+        </div>
+
+        <div class="milestone-grid">
+          <div class="milestone-card">
+            <span class="milestone-year">1956–1966</span>
+            <h3>Шкільні роки В. Івасюка</h3>
+            <p>Десять років навчання Володимира Івасюка, закінчення школи з відзнакою та праця його батька-педагога Михайла Івасюка.</p>
+          </div>
+          <div class="milestone-card">
+            <span class="milestone-year">1964</span>
+            <h3>Ансамбль «Буковинка»</h3>
+            <p>Створення шкільного дівочого колективу, який виконував перші твори молодого композитора та прославляв школу на обласному ТБ.</p>
+          </div>
+          <div class="milestone-card">
+            <span class="milestone-year">ЗЗСО → ОЗ</span>
+            <h3>Статус опорного закладу</h3>
+            <p>Трансформація в Опорний заклад освіти «Кіцманський ліцей» зі своїм дошкільним корпусом, гімназією та профільним ліцеєм.</p>
+          </div>
+          <div class="milestone-card">
+            <span class="milestone-year">Сьогодні</span>
+            <h3>НУШ, НМТ і краєзнавство</h3>
+            <p>Поєднання сучасних профільних класів, гурткової роботи, спортивних секцій та збереження живої пам’яті випускників.</p>
+          </div>
+        </div>
+
+        <div class="gallery-trio">
+          <figure class="gallery-figure">
+            <img src="images/kitsman-lyceum-real.jpg" alt="4-поверхова будівля ОЗ «Кіцманський ліцей»">
+            <figcaption>Чотириповерховий корпус і вхідна група з двома трикутними фронтонами на вул. І. Миколайчука, 5.</figcaption>
+          </figure>
+          <figure class="gallery-figure">
+            <img src="images/kitsman-college-real.jpg" alt="Фаховий коледж поруч із ліцеєм">
+            <figcaption>Освітній квартал продовжує сусідній корпус 1911 р. (коледж на вул. І. Миколайчука, 3).</figcaption>
+          </figure>
+          <figure class="gallery-figure">
+            <img src="images/ivasyuk-school.jpg" alt="Музична школа імені Володимира Івасюка">
+            <figcaption>Дитяча музична школа ім. В. Івасюка (вул. Музична, 7) — у кількох хвилинах від ліцею.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-pages-band" aria-labelledby="related-lyceum-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">ЧИТАЙТЕ ТАКОЖ НА ПОРТАЛІ</span>
+          <h2 id="related-lyceum-heading" class="section-title-serif">Інші тематичні сторінки Кіцманя</h2>
+          <div class="title-accent-line"></div>
+        </div>
+        <div class="heritage-grid heritage-grid--four">
+          <article class="heritage-card">
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Вул. Незалежності, 55</span>
+              <h3 class="heritage-card-title">Краєзнавчий музей</h3>
+              <p class="heritage-card-desc">Історичний музей на вул. Незалежності, 55: 2 860 експонатів, «кросна», зала В. Івасюка, рояль та карта.</p>
+              <a href="музей.html" class="heritage-card-btn">Перейти до сторінки →</a>
+            </div>
+          </article>
+          <article class="heritage-card">
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Народні артисти України</span>
+              <h3 class="heritage-card-title">Фольклорний дует «Писанка»</h3>
+              <p class="heritage-card-desc">Оксана Савчук та Іван Кавацюк: голос Кіцманя й цимбали Буковини, що підкорили світ.</p>
+              <a href="писанка.html" class="heritage-card-btn">Перейти до сторінки →</a>
+            </div>
+          </article>
+          <article class="heritage-card">
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Батько й син</span>
+              <h3 class="heritage-card-title">Михайло та Володимир Івасюки</h3>
+              <p class="heritage-card-desc">Спільна сторінка про письменника-педагога, композитора й 3D-модель Володимира Івасюка.</p>
+              <a href="івасюки.html" class="heritage-card-btn">Перейти до сторінки →</a>
+            </div>
+          </article>
+          <article class="heritage-card">
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Храми й святині</span>
+              <h3 class="heritage-card-title">Духовність Кіцманя</h3>
+              <p class="heritage-card-desc">Свято-Миколаївська церква (1876), Костел (1826), храм Юрія Переможця та парафія Петра і Павла УГКЦ.</p>
+              <a href="духовність.html" class="heritage-card-btn">Перейти до сторінки →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal-dialog" id="fav-modal" aria-labelledby="fav-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="fav-modal-title" class="modal-title">Мої збережені локації</h3>
+        <button type="button" class="modal-close-btn" id="close-fav-modal" aria-label="Закрити">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="fav-empty-msg" class="fav-empty">
+          <p>У вас ще немає збережених місць на карті Кіцманя.</p>
+        </div>
+        <ul class="fav-list" id="fav-items-list"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal-dialog" id="search-modal" aria-labelledby="search-modal-title">
+    <div class="modal-content modal-content--search">
+      <div class="modal-header">
+        <h3 id="search-modal-title" class="modal-title">Пошук по Кіцманю</h3>
+        <button type="button" class="modal-close-btn" id="close-search-modal" aria-label="Закрити пошук">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="search-input-wrap">
+          <input type="search" id="search-input" class="search-input" placeholder="Введіть назву (ліцей, дует Писанка, Івасюк, музей...)" autocomplete="off">
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col-brand">
+        <div class="footer-brand">
+          <span class="footer-brand-title">Go Kitsman</span>
+          <span class="footer-brand-sub">Офіційний туристичний гід містом Кіцмань</span>
+        </div>
+        <p class="footer-desc">
+          Кіцмань — місто освітніх традицій, буковинської пісні та народного мистецтва.
+        </p>
+      </div>
+      <div class="footer-col-links">
+        <h4 class="footer-heading">РОЗДІЛИ ПОРТАЛУ</h4>
+        <ul class="nav-links-footer">
+          <li><a href="index.html">Головна сторінка</a></li>
+          <li><a href="index.html#map-explorer">Інтерактивна карта Кіцманя</a></li>
+          <li><a href="ліцей.html">ОЗ «Кіцманський ліцей»</a></li>
+          <li><a href="музей.html">Краєзнавчий музей</a></li>
+          <li><a href="писанка.html">Фольклорний дует «Писанка»</a></li>
+          <li><a href="івасюки.html">Михайло та Володимир Івасюки</a></li>
+          <li><a href="духовність.html">Духовність Кіцманя</a></li>
+          <li><a href="про_мене.html">Про мене</a></li>
+        </ul>
+      </div>
+      <div class="footer-col-contacts">
+        <h4 class="footer-heading">ДОВІДКА</h4>
+        <p>ОЗ «Кіцманський ліцей» — вул. Івана Миколайчука, 5, м. Кіцмань</p>
+        <p>Чернівецький район, Чернівецька область</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2026 Go Kitsman. Усі права захищено.</span>
+        <span>Буковина • Україна</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/OrbitControls.js"></script>
+  <script src="js/models3d.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/subpages.js"></script>
+</body>
+</html>

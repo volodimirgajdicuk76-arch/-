@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 44'%3E%3Cpath d='M18 0C8.06 0 0 8.06 0 18c0 12.2 18 26 18 26s18-13.8 18-26C36 8.06 27.94 0 18 0z' fill='%231E1E1E'/%3E%3Ccircle cx='18' cy='17' r='5' fill='%23C48B74'/%3E%3C/svg%3E">
+  <title>Духовність Кіцманя — Храми, церкви та сакральна спадщина | Go Kitsman</title>
+  <meta name="description" content="Духовне життя та храми міста Кіцмань: Свято-Миколаївська церква (1876), Костел Матері Божої Цариці (1826), храм Юрія Переможця, парафія Петра і Павла УГКЦ та реальні фотографії.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Go Kitsman — На головну">
+        <span class="brand-pin-wrap" aria-hidden="true">
+          <svg class="brand-pin-icon" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 0C7.611 0 0 7.611 0 17c0 12.3 15.1 23.3 15.7 23.8.38.28.85.42 1.3.42s.92-.14 1.3-.42C18.9 40.3 34 29.3 34 17 34 7.611 26.389 0 17 0z" fill="#1E1E1E"/>
+            <path d="M17 5.5l-4 4.2h2.2V17h3.6V9.7H21L17 5.5z" fill="#FFFFFF"/>
+            <rect x="10.5" y="16.5" width="13" height="6.5" rx="0.5" fill="#FFFFFF"/>
+            <rect x="12" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
+            <rect x="16.1" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
+            <rect x="20.2" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
+            <circle cx="17" cy="12.2" r="1.3" fill="#C48B74"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Go Kitsman</span>
+          <span class="brand-tagline">ОФІЦІЙНИЙ ТУРИСТИЧНИЙ ГІД</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Основна навігація">
+        <ul class="nav-links">
+          <li><a href="index.html#map-explorer" class="nav-link">КАРТА</a></li>
+          <li><a href="ліцей.html" class="nav-link">ЛІЦЕЙ</a></li>
+          <li><a href="музей.html" class="nav-link">МУЗЕЙ</a></li>
+          <li><a href="писанка.html" class="nav-link">ДУЕТ «ПИСАНКА»</a></li>
+          <li><a href="івасюки.html" class="nav-link">ІВАСЮКИ</a></li>
+          <li><a href="духовність.html" class="nav-link is-active" aria-current="page">ДУХОВНІСТЬ</a></li>
+          <li><a href="про_мене.html" class="nav-link">ПРО МЕНЕ</a></li>
+          <li><a href="index.html#day-route" class="nav-link">МАРШРУТИ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch-dropdown" id="lang-dropdown">
+          <button type="button" class="lang-btn" id="lang-btn" aria-expanded="false" aria-haspopup="listbox">
+            <span>UKR</span>
+            <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
+            <li class="is-selected"><button type="button" class="lang-option" data-lang="uk">UKR — Українська</button></li>
+          </ul>
+        </div>
+
+        <button type="button" class="header-action-btn" id="header-fav-btn" aria-label="Збережені локації" title="Збережені пам’ятки">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="fav-badge" id="fav-counter">0</span>
+        </button>
+
+        <button type="button" class="header-action-btn" id="header-search-btn" aria-label="Пошук по порталу" title="Швидкий пошук">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7.5"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Відкрити головне меню">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-hero" aria-labelledby="spirituality-title">
+      <div class="subpage-hero-bg" style="background-image: url('images/mykolaiv-church-courtyard.jpg');"></div>
+      <div class="subpage-hero-overlay"></div>
+      <div class="container subpage-hero-inner">
+        <nav class="breadcrumb" aria-label="Навігаційний шлях">
+          <a href="index.html">Головна</a>
+          <span aria-hidden="true">/</span>
+          <span>Окрема сторінка</span>
+          <span aria-hidden="true">/</span>
+          <span>Духовність Кіцманя</span>
+        </nav>
+        <span class="subpage-kicker">САКРАЛЬНА СПАДЩИНА МІСТА • ХРАМИ ТА СВЯТИНІ КІЦМАНЯ</span>
+        <h1 id="spirituality-title" class="subpage-title">Духовність Кіцманя: храми та святині</h1>
+        <p class="subpage-lead">
+          Двохсотрічні муровані святині, напівдерев’яні буковинські дзвіниці, живі громади ПЦУ, РКЦ та УГКЦ — сакральна карта міста, де століттями поруч звучать молитва, церковний дзвін і Великодня традиція.
+        </p>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <div class="container article-layout">
+        <article class="article-prose">
+          <h2>Багатоконфесійна духовна традиція Кіцманя</h2>
+          <p>
+            Упродовж понад шести століть історії (від першої літописної згадки <strong>1413 року</strong>) храми Кіцманя залишалися не лише місцем молитви, а й осердям просвіти, благодійності, церковного малярства та збереження української й європейської культурної спадщини Буковини.
+          </p>
+          <p>
+            У середмісті гармонійно сусідують пам’ятки різних християнських традицій XIX століття — велична православна <strong>Свято-Миколаївська церква (1876 р.)</strong> та камеральний римо-католицький <strong>Костел Матері Божої Цариці (1826 р.)</strong>. У новітній час духовну панораму міста доповнили <strong>храм святого великомученика Юрія (Георгія) Переможця ПЦУ</strong> на південному в’їзді до міста, греко-католицька <strong>церква Святих Верховних Апостолів Петра і Павла УГКЦ</strong> та протестантська громада.
+          </p>
+
+          <blockquote class="article-quote">
+            «Храмове свято Святих Апостолів Петра і Павла в Кіцмані нерозривно переплелося з Днем міста, а Великодні дзвони біля Свято-Миколаївської церкви щороку скликають усю громаду на освячення пасок і писанок».
+          </blockquote>
+
+          <h2>Ключові особливості духовної спадщини краю</h2>
+          <div class="info-cards-grid">
+            <div class="info-mini-card">
+              <h4>Пензель Миколи Івасюка</h4>
+              <p>Видатний буковинський живописець <strong>Микола Івасюк (1865–1937)</strong>, автор полотна «В’їзд Богдана Хмельницького до Києва», виконував церковні розписи та образи для іконостасів храмів Кіцманя й сусідньої Заставни.</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>Храми, що пережили лихоліття</h4>
+              <p>У 1950-х роках радянська влада закрила римо-католицький костел на вул. Шевченка, перетворивши його на склад і спортзал, проте на межі 1999–2006 років мешканці повністю відродили святиню.</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>Єдність громад у служінні</h4>
+              <p>Храми Кіцманя активно долучаються до волонтерських і соціальних ініціатив: парафіяни підтримують українських захисників, організовують благодійні ярмарки та співпрацюють із Карітасом.</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>150-літній ювілей (2026 р.)</h4>
+              <p>29 червня 2026 року у Свято-Миколаївському храмі відбулося урочисте соборне богослужіння з нагоди 150-річчя освячення головної святині міста за участі єпископа Феогноста.</p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="article-sidebar" aria-label="Сакральні орієнтири Кіцманя">
+          <div class="sidebar-card">
+            <h3 class="sidebar-card-title">Храми на карті міста</h3>
+            <div class="sidebar-kv-list">
+              <div class="sidebar-kv-item">
+                <span>ПЦУ • 1852–1876 рр.</span>
+                <strong>Свято-Миколаївська церква (вул. Незалежності)</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>РКЦ • 1826 / 1906 / 2006 рр.</span>
+                <strong>Костел Матері Божої Цариці (вул. Т. Шевченка, 1)</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>ПЦУ • південний в’їзд</span>
+                <strong>Церква св. влмч. Юрія (Георгія) Переможця (вул. Незалежності, 2-К / 4-К)</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>УГКЦ • Кіцманський протопресвітеріат</span>
+                <strong>Церква Свв. Апп. Петра і Павла (вул. Незалежності)</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Протестантська громада</span>
+                <strong>Церква Адвентистів Сьомого Дня (вул. Квітнева, 11)</strong>
+              </div>
+            </div>
+            <a href="index.html?place=mykolaiv-church#map-explorer" class="btn btn-primary btn-block">
+              <span>Свято-Миколаївська церква на карті</span>
+            </a>
+          </div>
+
+          <div class="sidebar-card sidebar-card--milk">
+            <h3 class="sidebar-card-title">Сакральний центр на мапі</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0 0 1rem;">
+              Огляньте історичний костел 1826 року на вулиці Тараса Шевченка, 1 у режимі інтерактивної карти й панорам.
+            </p>
+            <a href="index.html?place=kostel-kitsman#map-explorer" class="btn btn-outline btn-block btn-sm">
+              <span>Костел 1826 р. на карті →</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="subpage-section subpage-section--milk" aria-labelledby="churches-gallery-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">СВЯТИНІ ТА СВІТЛИНИ ХРАМІВ</span>
+          <h2 id="churches-gallery-heading" class="section-title-serif">Церкви Кіцманя у фотографіях</h2>
+          <div class="title-accent-line"></div>
+          <p class="section-description">
+            Детальний огляд діючих храмів міста із реальними зовнішніми та інтер’єрними світлинами, історичними датами й точними координатами.
+          </p>
+        </div>
+
+        <div class="church-showcase-list">
+          <article class="church-showcase" id="church-mykolaiv">
+            <div class="church-showcase-header">
+              <div>
+                <span class="church-showcase-kicker">Храм 01 • Головна святиня середмістя</span>
+                <h3 class="church-showcase-title">Свято-Миколаївська церква та дзвіниця</h3>
+              </div>
+              <span class="church-denom-badge">ПЦУ • 1852–1876 рр.</span>
+            </div>
+            <div class="church-meta-pills">
+              <span><strong>Адреса:</strong> вул. Незалежності (центр м. Кіцмань)</span>
+              <span><strong>Координати:</strong> 48.44064, 25.76174</span>
+              <span><strong>Настоятель:</strong> прот. Юрій Кав’юк</span>
+            </div>
+            <p class="church-showcase-text">
+              Найвиразніша архітектурна й духовна домінанта Кіцманя. Мурований храм збудували на кошти місцевої громади впродовж <strong>1852–1876 років</strong> замість давніших дерев’яних церков містечка, поєднавши монументальність пізньоавстрійського класицизму з канонами буковинського храмового будівництва. Над головним західним входом сяє кругле вікно-розетка, аркатурний фриз під дахом і три бані з хрестами.
+            </p>
+            <p class="church-showcase-text">
+              Окремою окрасою ансамблю є <strong>автентична двоярусна напівдерев’яна дзвіниця</strong> на церковному подвір’ї. Інтер’єр храму прикрашають монументальні настінні розписи, різьблений позолочений іконостас та яскраві вітражі високих арочних вікон. За краєзнавчими свідченнями, до створення образів для церков Кіцманя долучився відомий буковинський художник <strong>Микола Івасюк</strong>.
+            </p>
+            <div class="church-photo-grid">
+              <figure class="church-photo-card">
+                <img src="images/mykolaiv-church-courtyard.jpg" alt="Свято-Миколаївська церква у Кіцмані: літнє подвір’я, вівтарна апсида та напівдерев’яна дзвіниця праворуч">
+                <figcaption>Літній краєвид подвір’я Свято-Миколаївської церкви під час святкування 150-річчя (праворуч — старовинна дзвіниця).</figcaption>
+              </figure>
+              <figure class="church-photo-card">
+                <img src="images/mykolaiv-church-interior.jpg" alt="Інтер’єр Свято-Миколаївської церкви в Кіцмані з розписами склепінь, вітражами та позолоченим іконостасом">
+                <figcaption>Панорама інтер’єру з хорів: розписане склепіння, кольорові вітражі та багатоярусний позолочений іконостас.</figcaption>
+              </figure>
+              <figure class="church-photo-card">
+                <img src="images/mykolaiv-church-summer.jpg" alt="Західний фасад Свято-Миколаївської церкви з вулиці Незалежності у Кіцмані">
+                <figcaption>Архітектурний силует західного фасаду із вікном-розеткою та куполами з боку вулиці Незалежності.</figcaption>
+              </figure>
+              <figure class="church-photo-card">
+                <img src="images/mykolaiv-church.jpg" alt="Дзвіниця і центральна баня Свято-Миколаївської церкви взимку">
+                <figcaption>Двоярусна напівдерев’яна дзвіниця з дзвонами поруч з вівтарною частиною храму.</figcaption>
+              </figure>
+            </div>
+            <div class="church-showcase-actions">
+              <a href="index.html?place=mykolaiv-church#map-explorer" class="btn btn-primary btn-sm">Відкрити на карті Кіцманя</a>
+            </div>
+          </article>
+
+          <article class="church-showcase" id="church-kostel">
+            <div class="church-showcase-header">
+              <div>
+                <span class="church-showcase-kicker">Храм 02 • Пам’ятка 1826 року</span>
+                <h3 class="church-showcase-title">Костел Матері Божої Цариці (Воздвиження Святого Хреста)</h3>
+              </div>
+              <span class="church-denom-badge">РКЦ • 1826 / 1906 рр.</span>
+            </div>
+            <div class="church-meta-pills">
+              <span><strong>Адреса:</strong> вул. Тараса Шевченка, 1, м. Кіцмань</span>
+              <span><strong>Координати:</strong> 48.44232, 25.75984</span>
+              <span><strong>Освячення після відбудови:</strong> 2006 р.</span>
+            </div>
+            <p class="church-showcase-text">
+              Капеланію в Кіцмані заснували ще <strong>1812 року</strong>, а мурований костел під титулом <strong>Воздвиження Святого Хреста</strong> звели та освятили <strong>1826 року</strong>. У <strong>1906 році</strong> храм значно перебудували в камерних класицистично-барокових формах із профільованим фронтоном над вхідним порталом.
+            </p>
+            <p class="church-showcase-text">
+              У 1950-х роках радянський режим закрив святиню, і тривалий час її приміщення використовували не за призначенням (зокрема як склад і спортивний зал ДЮСШ). Протягом <strong>1999–2006 років</strong> костел, парафіяльний дім і катехизаційний центр стараннями громади повністю відродили, а 2006 року єпископ Мар’ян Бучек урочисто освятив відновлений храм під титулом <strong>Матері Божої Цариці</strong>.
+            </p>
+            <div class="church-photo-grid church-photo-grid--three">
+              <figure class="church-photo-card">
+                <img src="images/kostel-summer.jpg" alt="Літній загальний вигляд Костелу Матері Божої Цариці на вул. Тараса Шевченка, 1 у Кіцмані">
+                <figcaption>Літній краєвид костелу з вулиці Тараса Шевченка, 1 (поруч з історико-краєзнавчим музеєм).</figcaption>
+              </figure>
+              <figure class="church-photo-card">
+                <img src="images/kostel-kitsman.jpg" alt="Головний вхідний фасад Костелу Матері Божої Цариці в Кіцмані">
+                <figcaption>Головний фасад із декоративним порталом, високим арочним вікном і медальйоном на фронтоні.</figcaption>
+              </figure>
+              <figure class="church-photo-card">
+                <img src="images/kostel-side.jpg" alt="Західний фасад костелу в Кіцмані та різдвяна шопка на подвір’ї">
+                <figcaption>Західна стіна трансепта та традиційна різдвяна каплиця-шопка на подвір’ї костелу.</figcaption>
+              </figure>
+            </div>
+            <div class="church-showcase-actions">
+              <a href="index.html?place=kostel-kitsman#map-explorer" class="btn btn-primary btn-sm">Відкрити на карті Кіцманя</a>
+            </div>
+          </article>
+
+          <article class="church-showcase" id="church-yurii">
+            <div class="church-showcase-header">
+              <div>
+                <span class="church-showcase-kicker">Храм 03 • Південний в’їзд у місто</span>
+                <h3 class="church-showcase-title">Церква святого великомученика Юрія (Георгія) Переможця</h3>
+              </div>
+              <span class="church-denom-badge">ПЦУ • вул. Незалежності</span>
+            </div>
+            <div class="church-meta-pills">
+              <span><strong>Адреса:</strong> вул. Незалежності, 2-К / 4-К, м. Кіцмань</span>
+              <span><strong>Координати:</strong> 48.43167, 25.76322</span>
+              <span><strong>Настоятель:</strong> прот. Микола Артем</span>
+            </div>
+            <p class="church-showcase-text">
+              Білостінний православний храм із характерними небесно-синіми банями й позолоченими хрестами зустрічає подорожніх при в’їзді до Кіцманя з боку Чернівців по вулиці Незалежності. Громада входить до Кіцманського благочиння Чернівецько-Буковинської єпархії <strong>Православної Церкви України</strong>.
+            </p>
+            <p class="church-showcase-text">
+              Світлий простір храму прикрашає вишуканий червоно-золотий арковий іконостас і писані образи святих. Навесні 2026 року парафію з архіпастирським візитом відвідав єпископ Чернівецький і Буковинський Феогност, подякувавши вірянам за розбудову святині та ревну молитву за Україну.
+            </p>
+            <div class="church-photo-grid">
+              <figure class="church-photo-card">
+                <img src="images/yurii-church-exterior.jpg" class="tall-crop" alt="Церква святого великомученика Георгія (Юрія) Переможця на вул. Незалежності у Кіцмані">
+                <figcaption>Фасад храму святого великомученика Юрія (Георгія) Переможця із блакитними куполами на вул. Незалежності.</figcaption>
+              </figure>
+              <figure class="church-photo-card">
+                <img src="images/yurii-church-interior.jpg" alt="Інтер’єр та іконостас храму Юрія Переможця у м. Кіцмань">
+                <figcaption>Внутрішній інтер’єр храму з арковим червоно-золотим іконостасом та громадою парафії.</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="church-showcase" id="church-petra-pavla">
+            <div class="church-showcase-header">
+              <div>
+                <span class="church-showcase-kicker">Храм 04 • Греко-католицька святиня</span>
+                <h3 class="church-showcase-title">Церква Святих Верховних Апостолів Петра і Павла</h3>
+              </div>
+              <span class="church-denom-badge">УГКЦ • Кіцманський протопресвітеріат</span>
+            </div>
+            <div class="church-meta-pills">
+              <span><strong>Адреса:</strong> вул. Незалежності (біля автостанції), м. Кіцмань</span>
+              <span><strong>Координати:</strong> 48.43681, 25.76121</span>
+              <span><strong>Адміністратор:</strong> о. Василь Петруняк</span>
+            </div>
+            <p class="church-showcase-text">
+              Осередок Кіцманського протопресвітеріату Чернівецької єпархії <strong>Української Греко-Католицької Церкви</strong>. Сучасний величний храм зі світлим двовежевим фасадом і бордовим центральним куполом розташувався на вул. Незалежності неподалік автостанції.
+            </p>
+            <p class="church-showcase-text">
+              Історичну тяглість греко-католицького життя краю символізував візит на Кіцманщину митрополита Андрея Шептицького 1900 року, а нині під проводом протопресвітера <strong>отця Василя Петруняка</strong> парафія об’єднує вірян у молитві, катехизації та харитативній праці разом із «Карітас Чернівецької єпархії». Символічно, що пам’ять первоверховних апостолів Петра і Павла збігається з Днем міста Кіцманя.
+            </p>
+            <div class="church-photo-grid church-photo-grid--single">
+              <figure class="church-photo-card">
+                <img src="images/petra-pavla-ugcc.jpg" alt="Храм Святих Верховних Апостолів Петра і Павла УГКЦ у Кіцмані">
+                <figcaption>Церква Святих Верховних Апостолів Петра і Павла (УГКЦ) у Кіцмані (світлина Чернівецької єпархії УГКЦ).</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-section" aria-labelledby="spiritual-horizon-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">ДУХОВНИЙ КОНТЕКСТ КІЦМАНЩИНИ</span>
+          <h2 id="spiritual-horizon-heading" class="section-title-serif">Стародавня Вознесенська церква в Лужанах (XV ст.) та інші громади</h2>
+          <div class="title-accent-line"></div>
+          <p class="section-description">
+            Усього за 7 км на південь від Кіцманя стоїть найстаріший збережений мурований храм Буковини, а в самому місті мирно діють християнські громади різних конфесій.
+          </p>
+        </div>
+
+        <div class="gallery-trio" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+          <figure class="gallery-figure">
+            <img src="images/luzhany-church.jpg" alt="Вознесенська церква 1453–1455 років у селищі Лужани на Кіцманщині">
+            <figcaption><strong>Вознесенська (Успенська) церква в Лужанах (1453–1455 рр.)</strong> — найдавніший збережений мурований храм Буковини з унікальними фресками XV ст., збудований боярином Федором Вітольдом за 7 км від Кіцманя.</figcaption>
+          </figure>
+          <figure class="gallery-figure">
+            <img src="images/mykolaiv-church-courtyard.jpg" alt="Святкування 150-ліття Свято-Миколаївської церкви в Кіцмані">
+            <figcaption><strong>Жива духовна традиція громади:</strong> поруч із храмами ПЦУ, РКЦ та УГКЦ у місті на вул. Квітневій, 11 також діє громада Церкви Адвентистів Сьомого Дня, творячи культуру взаємоповаги.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-section subpage-section--milk" aria-labelledby="spiritual-timeline-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">САКРАЛЬНИЙ ЛІТОПИС</span>
+          <h2 id="spiritual-timeline-heading" class="section-title-serif">Головні духовні дати Кіцманя</h2>
+          <div class="title-accent-line"></div>
+        </div>
+
+        <div class="milestone-grid">
+          <div class="milestone-card">
+            <span class="milestone-year">1812 / 1826</span>
+            <h3>Заснування костелу</h3>
+            <p>Офіційне заснування капеланії (1812) та спорудження первісного мурованого костелу Воздвиження Святого Хреста (1826).</p>
+          </div>
+          <div class="milestone-card">
+            <span class="milestone-year">1852–1876</span>
+            <h3>Свято-Миколаївський храм</h3>
+            <p>Зведення головного мурованого православного храму на вул. Незалежності й формування ансамблю з дзвіницею.</p>
+          </div>
+          <div class="milestone-card">
+            <span class="milestone-year">1999–2006</span>
+            <h3>Відродження святинь</h3>
+            <p>Відновлення костелу після десятиліть радянського закриття, розбудова храмів ПЦУ й греко-католицької громади.</p>
+          </div>
+          <div class="milestone-card">
+            <span class="milestone-year">2026</span>
+            <h3>150 років Миколаївській</h3>
+            <p>Ювілейні урочистості на честь півтора століття з дня освячення Свято-Миколаївської церкви у Кіцмані.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-pages-band" aria-labelledby="related-spirituality-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">ЧИТАЙТЕ ТАКОЖ НА ПОРТАЛІ</span>
+          <h2 id="related-spirituality-heading" class="section-title-serif">Освіта, культура та постаті Кіцманя</h2>
+          <div class="title-accent-line"></div>
+        </div>
+        <div class="heritage-grid heritage-grid--four">
+          <article class="heritage-card">
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Освіта краю</span>
+              <h3 class="heritage-card-title">ОЗ «Кіцманський ліцей»</h3>
+              <p class="heritage-card-desc">Чотириповерховий опорний ліцей на вул. Миколайчука, 5 з 3D-моделлю будівлі та історією школи.</p>
+              <a href="ліцей.html" class="heritage-card-btn">Перейти до сторінки →</a>
+            </div>
+          </article>
+          <article class="heritage-card">
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Вул. Незалежності, 55</span>
+              <h3 class="heritage-card-title">Краєзнавчий музей</h3>
+              <p class="heritage-card-desc">Історичний музей на вул. Незалежності, 55 — зокрема тут зберігається автентичний циферблат годинника кіцманського костелу.</p>
+              <a href="музей.html" class="heritage-card-btn">Перейти до сторінки →</a>
+            </div>
+          </article>
+          <article class="heritage-card">
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Народні артисти України</span>
+              <h3 class="heritage-card-title">Фольклорний дует «Писанка»</h3>
+              <p class="heritage-card-desc">Оксана Савчук та Іван Кавацюк: голос Кіцманя, цимбали Буковини й 7 аудіоальбомів у світі.</p>
+              <a href="писанка.html" class="heritage-card-btn">Перейти до сторінки →</a>
+            </div>
+          </article>
+          <article class="heritage-card">
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Батько й син</span>
+              <h3 class="heritage-card-title">Михайло та Володимир Івасюки</h3>
+              <p class="heritage-card-desc">Письменник-фольклорист і видатний композитор на спільній сторінці з інтерактивною 3D-моделлю.</p>
+              <a href="івасюки.html" class="heritage-card-btn">Перейти до сторінки →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal-dialog" id="fav-modal" aria-labelledby="fav-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="fav-modal-title" class="modal-title">Мої збережені локації</h3>
+        <button type="button" class="modal-close-btn" id="close-fav-modal" aria-label="Закрити">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="fav-empty-msg" class="fav-empty">
+          <p>У вас ще немає збережених місць на карті Кіцманя.</p>
+        </div>
+        <ul class="fav-list" id="fav-items-list"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal-dialog" id="search-modal" aria-labelledby="search-modal-title">
+    <div class="modal-content modal-content--search">
+      <div class="modal-header">
+        <h3 id="search-modal-title" class="modal-title">Пошук по Кіцманю</h3>
+        <button type="button" class="modal-close-btn" id="close-search-modal" aria-label="Закрити пошук">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="search-input-wrap">
+          <input type="search" id="search-input" class="search-input" placeholder="Введіть назву (церква, костел, Івасюк, музей, ліцей...)" autocomplete="off">
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col-brand">
+        <div class="footer-brand">
+          <span class="footer-brand-title">Go Kitsman</span>
+          <span class="footer-brand-sub">Офіційний туристичний гід містом Кіцмань</span>
+        </div>
+        <p class="footer-desc">
+          Бережемо духовні святині, столітні храми та християнську спадщину Кіцманщини.
+        </p>
+      </div>
+      <div class="footer-col-links">
+        <h4 class="footer-heading">РОЗДІЛИ ПОРТАЛУ</h4>
+        <ul class="nav-links-footer">
+          <li><a href="index.html">Головна сторінка</a></li>
+          <li><a href="index.html#map-explorer">Інтерактивна карта Кіцманя</a></li>
+          <li><a href="ліцей.html">ОЗ «Кіцманський ліцей»</a></li>
+          <li><a href="музей.html">Краєзнавчий музей</a></li>
+          <li><a href="писанка.html">Фольклорний дует «Писанка»</a></li>
+          <li><a href="івасюки.html">Михайло та Володимир Івасюки</a></li>
+          <li><a href="духовність.html">Духовність Кіцманя</a></li>
+          <li><a href="про_мене.html">Про мене</a></li>
+        </ul>
+      </div>
+      <div class="footer-col-contacts">
+        <h4 class="footer-heading">ДОВІДКА</h4>
+        <p>Свято-Миколаївська церква — вул. Незалежності, м. Кіцмань</p>
+        <p>Костел Матері Божої Цариці — вул. Т. Шевченка, 1</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2026 Go Kitsman. Усі права захищено.</span>
+        <span>Буковина • Україна</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/subpages.js"></script>
+</body>
+</html>

@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 44'%3E%3Cpath d='M18 0C8.06 0 0 8.06 0 18c0 12.2 18 26 18 26s18-13.8 18-26C36 8.06 27.94 0 18 0z' fill='%231E1E1E'/%3E%3Ccircle cx='18' cy='17' r='5' fill='%23C48B74'/%3E%3C/svg%3E">
+  <title>Go Kitsman — Офіційний туристичний гід містом Кіцмань | Буковина</title>
+  <meta name="description" content="Офіційний туристичний гід та портал міста Кіцмань (Чернівецька область, Буковина): повноширинний фотослайдер, відео про місто, інтерактивна карта пам’яток, віртуальна прогулянка 360° у стилі GeoGuessr та обрані локації.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <script src="vendor/leaflet/leaflet.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script src="js/vendor/three.min.js" defer></script>
+  <script src="js/vendor/OrbitControls.js" defer></script>
+  <script src="js/vendor/GLTFLoader.js" defer></script>
+  <script src="js/models3d.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Перейти до основного змісту</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+
+      <a href="#top" class="brand" aria-label="Go Kitsman — на початок сторінки">
+        <span class="brand-pin-wrap" aria-hidden="true">
+          <svg class="brand-pin-icon" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+            <path d="M17 0C7.611 0 0 7.611 0 17c0 12.3 15.1 23.3 15.7 23.8.38.28.85.42 1.3.42s.92-.14 1.3-.42C18.9 40.3 34 29.3 34 17 34 7.611 26.389 0 17 0z" fill="#1E1E1E"/>
+
+            <path d="M17 5.5l-4 4.2h2.2V17h3.6V9.7H21L17 5.5z" fill="#FFFFFF"/>
+            <rect x="10.5" y="16.5" width="13" height="6.5" rx="0.5" fill="#FFFFFF"/>
+
+            <rect x="12" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
+            <rect x="16.1" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
+            <rect x="20.2" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
+
+            <circle cx="17" cy="12.2" r="1.3" fill="#C48B74"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Go Kitsman</span>
+          <span class="brand-tagline">ОФІЦІЙНИЙ ТУРИСТИЧНИЙ ГІД</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Основна навігація">
+        <ul class="nav-links">
+          <li><a href="#map-explorer" class="nav-link">КАРТА</a></li>
+          <li><a href="ліцей.html" class="nav-link">ЛІЦЕЙ</a></li>
+          <li><a href="музей.html" class="nav-link">МУЗЕЙ</a></li>
+          <li><a href="писанка.html" class="nav-link">ДУЕТ «ПИСАНКА»</a></li>
+          <li><a href="івасюки.html" class="nav-link">ІВАСЮКИ</a></li>
+          <li><a href="духовність.html" class="nav-link">ДУХОВНІСТЬ</a></li>
+          <li><a href="про_мене.html" class="nav-link">ПРО МЕНЕ</a></li>
+          <li><a href="#day-route" class="nav-link">МАРШРУТИ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+
+        <div class="lang-switch-dropdown" id="lang-dropdown">
+          <button type="button" class="lang-btn" id="lang-btn" aria-expanded="false" aria-haspopup="listbox">
+            <span>UKR</span>
+            <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
+            <li class="is-selected"><button type="button" class="lang-option" data-lang="uk">UKR — Українська</button></li>
+            <li><button type="button" class="lang-option" data-lang="en">ENG — English</button></li>
+          </ul>
+        </div>
+
+        <button type="button" class="header-action-btn" id="header-fav-btn" aria-label="Збережені локації (0)" title="Збережені пам’ятки">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="fav-badge" id="fav-counter">0</span>
+        </button>
+
+        <button type="button" class="header-action-btn" id="header-search-btn" aria-label="Пошук локацій та пам’яток Кіцманя" title="Швидкий пошук">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7.5"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Відкрити головне меню">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <section class="hero-slider-section" id="hero-slider-section" aria-label="Головний фотослайдер міста Кіцмань">
+      <div class="hero-slider" id="hero-slider">
+
+        <div class="hero-slide is-active" style="background-image: url('images/kitsman-hero.jpg');" data-index="0" role="group" aria-roledescription="slide" aria-label="1 з 5: Кіцманська міська рада">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <h1 class="hero-title">КІЦМАНЬ — МЕЛОДІЯ БУКОВИНИ</h1>
+            <p class="hero-subtitle">Старовинна ратуша та архітектурна візитівка міста на вулиці Незалежності</p>
+            <div class="hero-button-wrap">
+              <a href="#map-explorer" class="hero-ghost-btn">
+                <span>ДІЗНАТИСЬ БІЛЬШЕ</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-slide" style="background-image: url('images/ivasyuk-monument.jpg');" data-index="1" role="group" aria-roledescription="slide" aria-label="2 з 5: Пам’ятник Володимиру Івасюку" hidden>
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <h2 class="hero-title">БАДЬОРИЙ ДУХ «ЧЕРВОНОЇ РУТИ»</h2>
+            <p class="hero-subtitle">Батьківщина Володимира Івасюка — місто, де народилася невмируща українська пісня</p>
+            <div class="hero-button-wrap">
+              <a href="#pride" class="hero-ghost-btn">
+                <span>ДІЗНАТИСЬ БІЛЬШЕ</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-slide" style="background-image: url('images/central-square.jpg');" data-index="2" role="group" aria-roledescription="slide" aria-label="3 з 5: Австрійська забудова центру">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <h2 class="hero-title">АВСТРІЙСЬКА АРХІТЕКТУРА БУКОВИНИ</h2>
+            <p class="hero-subtitle">Історичні кам’яниці кінця XIX – початку XX століття та затишні європейські вулички</p>
+            <div class="hero-button-wrap">
+              <a href="#map-explorer" class="hero-ghost-btn">
+                <span>ДІЗНАТИСЬ БІЛЬШЕ</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-slide" style="background-image: url('images/mykolaiv-church.jpg');" data-index="3" role="group" aria-roledescription="slide" aria-label="4 з 5: Свято-Миколаївська церква">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <h2 class="hero-title">ДУХОВНА СВЯТИНЯ ТА ВЕЛИЧ</h2>
+            <p class="hero-subtitle">Свято-Миколаївська церква 1852–1876 років — серце духовної спадщини громади</p>
+            <div class="hero-button-wrap">
+              <a href="духовність.html" class="hero-ghost-btn">
+                <span>ДУХОВНІСТЬ КІЦМАНЯ</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-slide" style="background-image: url('images/kitsman-ponds.jpg');" data-index="4" role="group" aria-roledescription="slide" aria-label="5 з 5: Краєвиди Буковини">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <h2 class="hero-title">МАЛЬОВНИЧА ПРИРОДА БУКОВИНИ</h2>
+            <p class="hero-subtitle">Природний затишок, парки середмістя та гостинні вулиці стародавнього Кіцманя</p>
+            <div class="hero-button-wrap">
+              <a href="#map-explorer" class="hero-ghost-btn">
+                <span>ДІЗНАТИСЬ БІЛЬШЕ</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Вибір слайда">
+        <button type="button" class="hero-dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Слайд 1"></button>
+        <button type="button" class="hero-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Слайд 2"></button>
+        <button type="button" class="hero-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Слайд 3"></button>
+        <button type="button" class="hero-dot" data-slide="3" role="tab" aria-selected="false" aria-label="Слайд 4"></button>
+        <button type="button" class="hero-dot" data-slide="4" role="tab" aria-selected="false" aria-label="Слайд 5"></button>
+      </div>
+
+      <div class="hero-split-cards hero-split-cards--six">
+        <a href="#day-route" class="split-card">
+          <span class="split-card-num">01</span>
+          <span class="split-card-title">МАРШРУТ НА 1 ДЕНЬ</span>
+          <span class="split-card-action">ПЕРЕЙТИ →</span>
+        </a>
+        <a href="ліцей.html" class="split-card">
+          <span class="split-card-num">02</span>
+          <span class="split-card-title">КІЦМАНСЬКИЙ ЛІЦЕЙ</span>
+          <span class="split-card-sub">Опорна школа й «Буковинка»</span>
+          <span class="split-card-action">ВІДКРИТИ →</span>
+        </a>
+        <a href="музей.html" class="split-card">
+          <span class="split-card-num">03</span>
+          <span class="split-card-title">КРАЄЗНАВЧИЙ МУЗЕЙ</span>
+          <span class="split-card-sub">Вул. Незалежності, 55 • 2 860 експонатів</span>
+          <span class="split-card-action">ВІДКРИТИ →</span>
+        </a>
+        <a href="писанка.html" class="split-card">
+          <span class="split-card-num">04</span>
+          <span class="split-card-title">ДУЕТ «ПИСАНКА»</span>
+          <span class="split-card-sub">Оксана Савчук та Іван Кавацюк</span>
+          <span class="split-card-action">ВІДКРИТИ →</span>
+        </a>
+        <a href="івасюки.html" class="split-card">
+          <span class="split-card-num">05</span>
+          <span class="split-card-title">РОДИНА ІВАСЮКІВ</span>
+          <span class="split-card-sub">Михайло та Володимир Івасюки</span>
+          <span class="split-card-action">ВІДКРИТИ →</span>
+        </a>
+        <a href="духовність.html" class="split-card">
+          <span class="split-card-num">06</span>
+          <span class="split-card-title">ДУХОВНІСТЬ КІЦМАНЯ</span>
+          <span class="split-card-sub">Храми, церкви та святині</span>
+          <span class="split-card-action">ВІДКРИТИ →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="key-facts-section" id="key-facts" aria-labelledby="facts-heading">
+      <div class="container">
+        <h2 id="facts-heading" class="visually-hidden">Ключові факти про місто Кіцмань</h2>
+        <div class="facts-triplet">
+
+          <div class="fact-card">
+            <div class="fact-icon-wrap" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+
+                <path d="M8 38l10-5 12 5 10-5v-24l-10 5-12-5-10 5v24z" stroke="#1E1E1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18 33V9" stroke="#1E1E1E" stroke-width="1.6" stroke-dasharray="3 3"/>
+                <path d="M30 38V14" stroke="#1E1E1E" stroke-width="1.6" stroke-dasharray="3 3"/>
+
+                <circle cx="24" cy="18" r="4.5" fill="#C48B74" stroke="#1E1E1E" stroke-width="1.8"/>
+                <circle cx="24" cy="18" r="1.5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="fact-number">7</div>
+            <p class="fact-label">Ключових пам’яток і локацій середмістя на інтерактивній карті</p>
+          </div>
+
+          <div class="fact-card">
+            <div class="fact-icon-wrap" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+
+                <path d="M6 19L24 8l18 11H6z" stroke="#1E1E1E" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M24 12.5l-4 3.5h8l-4-3.5z" fill="#C48B74"/>
+
+                <line x1="12" y1="19" x2="12" y2="35" stroke="#1E1E1E" stroke-width="1.8"/>
+                <line x1="20" y1="19" x2="20" y2="35" stroke="#1E1E1E" stroke-width="1.8"/>
+                <line x1="28" y1="19" x2="28" y2="35" stroke="#1E1E1E" stroke-width="1.8"/>
+                <line x1="36" y1="19" x2="36" y2="35" stroke="#1E1E1E" stroke-width="1.8"/>
+                <rect x="5" y="35" width="38" height="4" stroke="#1E1E1E" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div class="fact-number">1413</div>
+            <p class="fact-label">Рік першої писемної згадки в грамоті Олександра Доброго</p>
+          </div>
+
+          <div class="fact-card">
+            <div class="fact-icon-wrap" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+
+                <rect x="8" y="11" width="32" height="30" rx="3" stroke="#1E1E1E" stroke-width="1.8"/>
+                <line x1="8" y1="19" x2="40" y2="19" stroke="#1E1E1E" stroke-width="1.8"/>
+                <line x1="16" y1="7" x2="16" y2="13" stroke="#1E1E1E" stroke-width="2" stroke-linecap="round"/>
+                <line x1="32" y1="7" x2="32" y2="13" stroke="#1E1E1E" stroke-width="2" stroke-linecap="round"/>
+
+                <circle cx="24" cy="29" r="4.5" fill="#C48B74" stroke="#1E1E1E" stroke-width="1.6"/>
+                <path d="M24 26.5v5M21.5 29h5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="fact-number">610+</div>
+            <p class="fact-label">Років самобутньої буковинської історії та культури</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="video-section" id="video-showcase" aria-labelledby="video-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">ВІДЕО-ПОДОРОЖ • АТМОСФЕРА МІСТА</span>
+          <h2 id="video-heading" class="section-title-serif">Кіцмань з висоти та вулиці міста</h2>
+          <div class="title-accent-line"></div>
+          <p class="section-description">
+            Погляньте на мальовниче місто з висоти пташиного польоту: старовинна архітектура, зелені парки, затишні подвір'я та ставки на річці Совиця у кінематографічному відеоогляді.
+          </p>
+        </div>
+
+        <div class="video-embed-card">
+          <div class="video-responsive-wrap" id="video-player-container">
+
+            <div class="video-facade" id="video-facade" style="background-image: url('images/video-thumb.jpg');" role="button" tabindex="0" aria-label="Відтворити відео про місто Кіцмань">
+              <div class="facade-overlay"></div>
+
+              <div class="facade-badge top-left">
+                <span class="facade-dot"></span>
+                <span>TimePRO.TV • 4K ULTRA HD</span>
+              </div>
+              <div class="facade-badge top-right">
+                <span>07:42</span>
+              </div>
+
+              <button type="button" class="facade-play-btn" id="facade-play-btn" aria-label="Дивитися відео">
+                <svg viewBox="0 0 68 48" width="68" height="48">
+                  <path class="play-btn-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#FF0000"/>
+                  <path d="M45 24L27 14v20z" fill="#FFFFFF"/>
+                </svg>
+              </button>
+
+              <div class="facade-info">
+                <h3 class="facade-title">Місто Кіцмань – перлина Буковини 🇺🇦</h3>
+                <p class="facade-sub">Віртуальна подорож містом: вулиця Незалежності, міська рада, парки та панорами</p>
+              </div>
+            </div>
+
+            <div id="video-iframe-slot" class="video-iframe-slot" hidden></div>
+          </div>
+
+          <div class="video-card-meta">
+            <div class="video-meta-left">
+              <span class="video-tag">ОФІЦІЙНИЙ МЕДІАОГЛЯД</span>
+              <span class="video-author">Автор зйомки: TimePRO.TV • Віртуальна подорож Кіцманем</span>
+            </div>
+            <div class="video-meta-right">
+              <a href="https://www.youtube.com/watch?v=dP-oNqvkv9I" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="watch-yt-direct-btn">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span>Дивитися на YouTube ↗</span>
+              </a>
+              <button type="button" class="btn btn-outline btn-sm" id="toggle-embed-mode-btn" title="Спробувати вбудований плеєр на сторінці">
+                <span>Вбудувати на сторінці</span>
+              </button>
+              <a href="#map-explorer" class="btn btn-outline btn-sm" id="jump-to-pano-btn">
+                <span>Прогулянка 360°</span>
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="explorer-section" id="map-explorer" aria-labelledby="explorer-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">ІНТЕРАКТИВНИЙ ГІД МІСТОМ</span>
+          <h2 id="explorer-heading" class="section-title-serif">Карта пам’яток та панорами 360°</h2>
+          <div class="title-accent-line"></div>
+          <p class="section-description">
+            Обирайте локацію на карті, щоб відкрити історію та реальні фотографії, або переходьте у повноцінний режим <strong>прогулянки 360° (як у грі GeoGuessr)</strong> із міні-картою в кутку.
+          </p>
+        </div>
+
+        <div class="explorer-mode-bar">
+          <div class="mode-switch" role="tablist" aria-label="Режими дослідження Кіцманя">
+            <button type="button" role="tab" id="tab-map" class="mode-tab is-active" aria-selected="true" tabindex="0">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>
+              </svg>
+              <span>Інтерактивна карта</span>
+            </button>
+            <button type="button" role="tab" id="tab-streetview" class="mode-tab" aria-selected="false" tabindex="-1">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="5" r="3"/><path d="M12 8v5l3 3"/><path d="M6.5 17.5a7 3.5 0 1 0 11 0"/>
+              </svg>
+              <span>Прогулянка вулицями (360° / GeoGuessr)</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="panel-map" class="explorer-panel" role="tabpanel" aria-labelledby="tab-map">
+
+          <div class="map-toolbar">
+            <div class="filter-group" role="group" aria-label="Фільтр локацій за категоріями">
+              <button type="button" class="filter-chip is-active" data-category="all" aria-pressed="true">
+                Усі місця <span class="badge-count" id="all-places-count">7</span>
+              </button>
+              <button type="button" class="filter-chip" data-category="history" aria-pressed="false">
+                <span class="cat-dot cat-dot--history" aria-hidden="true"></span>
+                Історія
+              </button>
+              <button type="button" class="filter-chip" data-category="culture" aria-pressed="false">
+                <span class="cat-dot cat-dot--culture" aria-hidden="true"></span>
+                Культура
+              </button>
+              <button type="button" class="filter-chip" data-category="architecture" aria-pressed="false">
+                <span class="cat-dot cat-dot--architecture" aria-hidden="true"></span>
+                Архітектура
+              </button>
+              <button type="button" class="filter-chip" data-category="nature" aria-pressed="false">
+                <span class="cat-dot cat-dot--nature" aria-hidden="true"></span>
+                Природа
+              </button>
+            </div>
+
+            <div class="map-tools-right">
+              <div class="basemap-switch" role="group" aria-label="Шари карти">
+                <button type="button" class="basemap-btn is-active" data-basemap="street" aria-pressed="true">Світла мапа</button>
+                <button type="button" class="basemap-btn" data-basemap="topo" aria-pressed="false">Рельєф</button>
+                <button type="button" class="basemap-btn" data-basemap="satellite" aria-pressed="false">Супутник</button>
+              </div>
+              <button type="button" class="tool-btn" id="pegman-drop-btn" aria-pressed="false" title="Натисніть на карті, щоб відкрити 360° вигляд">
+                <span class="pegman-dot-icon" aria-hidden="true"></span>
+                <span>Кинути 360° на вулицю</span>
+              </button>
+              <button type="button" class="tool-btn" id="toggle-route-line" aria-pressed="false">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>
+                </svg>
+                <span>Показати маршрут</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="map-workspace">
+            <div class="map-canvas-wrap">
+              <div id="kitsman-map" class="kitsman-map" role="region" aria-label="Інтерактивна карта міста Кіцмань"></div>
+              <div class="pegman-banner" id="pegman-banner" hidden>
+                Режим 360°: натисніть будь-яку вулицю на карті — і ви миттєво опинитеся там у панорамі!
+              </div>
+              <div class="map-quick-strip" aria-label="Швидкий вибір локації" id="map-quick-strip"></div>
+            </div>
+
+            <aside id="place-drawer" class="place-drawer" aria-hidden="true" aria-label="Детальна інформація про пам’ятку" inert>
+              <div class="drawer-header">
+                <span class="drawer-cat-pill" id="drawer-category">Категорія</span>
+                <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="Закрити опис пам’ятки">
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="drawer-body">
+                <h3 id="drawer-title" class="drawer-title">Назва локації</h3>
+                <p id="drawer-address" class="drawer-address">Адреса в місті Кіцмань</p>
+
+                <div id="drawer-meta-grid" class="drawer-meta-grid" hidden></div>
+
+                <figure class="drawer-photo-wrap">
+                  <img id="drawer-photo-img" src="images/kitsman-hero.jpg" alt="Фото пам’ятки" class="drawer-photo">
+                </figure>
+
+                <div class="drawer-section">
+                  <h4 class="drawer-subheading">Про локацію</h4>
+                  <p id="drawer-description" class="drawer-text"></p>
+                </div>
+
+                <div class="drawer-section">
+                  <h4 class="drawer-subheading">Цікаві факти</h4>
+                  <ul id="drawer-facts" class="drawer-facts-list"></ul>
+                </div>
+
+                <div id="drawer-page-link-wrap" class="drawer-page-link-wrap" hidden>
+                  <a id="drawer-page-link" href="#" class="btn btn-outline btn-sm drawer-page-btn"></a>
+                </div>
+              </div>
+
+              <div class="drawer-actions">
+                <button type="button" class="btn btn-primary btn-block" id="drawer-streetview-btn">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="5" r="3"/><path d="M12 8v5l3 3"/><path d="M6.5 17.5a7 3.5 0 1 0 11 0"/>
+                  </svg>
+                  <span>Оглянути вулицю (360° / Street View)</span>
+                </button>
+
+                <div class="drawer-sub-actions">
+                  <button type="button" class="btn btn-outline btn-sm" id="drawer-fav-btn">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span id="drawer-fav-text">Зберегти в обране ♡</span>
+                  </button>
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="drawer-gmaps-link">
+                    <span>Google Maps ↗</span>
+                  </a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div id="panel-streetview" class="explorer-panel" role="tabpanel" aria-labelledby="tab-streetview" hidden>
+          <div class="geoguessr-shell">
+
+            <div class="geoguessr-topbar">
+              <div class="sv-current-pill">
+                <span class="sv-dot" aria-hidden="true"></span>
+                <div class="sv-meta">
+                  <strong id="sv-current-title">13 Е85 (вул. Незалежності)</strong>
+                  <span id="sv-current-address">Кіцмань, Чернівецька область</span>
+                </div>
+              </div>
+
+              <div class="geoguessr-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="open-gmaps-api-modal">
+                  <span id="api-status-dot" class="api-dot"></span>
+                  <span>Google Maps API (Pegman Pro)</span>
+                </button>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="sv-external-link">
+                  <span>На весь екран ↗</span>
+                </a>
+                <button type="button" class="btn btn-primary btn-sm" id="sv-back-to-map">
+                  <span>← До карти пам’яток</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sv-teleport-strip" aria-label="Телепортація вулицями міста">
+              <span class="sv-strip-label">Локації для прогулянки:</span>
+              <div class="sv-teleport-scroll" id="sv-teleport-list"></div>
+            </div>
+
+            <div class="geoguessr-stage">
+              <iframe
+                id="streetview-iframe"
+                title="Віртуальна прогулянка вулицями міста Кіцмань (Google Maps Street View)"
+                src="about:blank"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+
+              <div id="gmp-streetview-pano" class="gmp-pano-container" hidden></div>
+
+              <div class="geoguessr-minimap" id="geoguessr-minimap">
+                <div class="minimap-toolbar">
+                  <span class="minimap-title">Натисніть на вулицю → телепорт 360°</span>
+                  <button type="button" class="minimap-expand-btn" id="sv-minimap-expand" aria-expanded="false" title="Розгорнути міні-карту">
+                    Розгорнути ⤢
+                  </button>
+                </div>
+                <div id="sv-minimap-canvas" class="sv-minimap-canvas" role="region" aria-label="Міні-карта вашого положення у 360°"></div>
+                <div id="gmp-minimap-canvas" class="gmp-minimap-canvas" hidden></div>
+                <div class="minimap-hint">
+                  <span class="pegman-legend-dot"></span>
+                  <span>Жовтий маркер — ви на вулиці. Синя лінія — коридор 360°.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="pride" aria-labelledby="pride-heading">
+      <div class="container">
+        <div class="editorial-grid">
+          <div class="editorial-copy">
+            <span class="sub-label">МУЗИЧНА СТОЛИЦЯ БУКОВИНИ</span>
+            <h2 id="pride-heading" class="section-title-serif">Місто, де народилася невмируща «Червона рута»</h2>
+            <div class="title-accent-line align-left"></div>
+            <p class="editorial-lead">
+              Саме тут, у тихому буковинському Кіцмані, 4 березня 1949 року в родині вчителів Михайла та Софії Івасюків народився Володимир Івасюк — творець сучасної української естради.
+            </p>
+            <p>
+              У п’ять з половиною років малий Володя вперше взяв до рук скрипку у щойно відкритій дитячій музичній школі, до заснування якої у 1954 році долучився його батько — відомий буковинський письменник і фольклорист Михайло Івасюк. Під час навчання в Кіцманській СШ №1 (нині ОЗ «Кіцманський ліцей», випуск 1966 року із золотою медаллю) Володимир створив дівочий вокально-інструментальний ансамбль «Буковинка», написавши свої перші пісні — зокрема «Колискову» на вірші батька.
+            </p>
+            <blockquote class="editorial-quote">
+              <p>«Кіцмань дав мені відчуття мелодії рідної землі, без якої я б ніколи не написав ні “Червоної рути”, ні “Водограю”». </p>
+              <cite>— Зі спогадів Володимира Івасюка</cite>
+            </blockquote>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem;">
+              <a href="івасюки.html" class="btn btn-primary btn-sm">Про Михайла та Володимира Івасюків →</a>
+              <a href="#models-3d" class="btn btn-outline btn-sm">Оглянути 3D-модель Івасюка ↓</a>
+            </div>
+          </div>
+
+          <figure class="editorial-figure">
+            <div class="editorial-photo-card">
+              <img src="images/ivasyuk-legacy.jpg" alt="Колишня будівля Кіцманської школи, де навчався Володимир Івасюк" class="editorial-img" loading="eager">
+            </div>
+            <figcaption class="editorial-caption">
+              Історична будівля школи, де навчався Володимир Івасюк • Архівна спадщина Кіцманя
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-section" id="chronology" aria-labelledby="chronology-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">600+ РОКІВ ІСТОРІЇ</span>
+          <h2 id="chronology-heading" class="section-title-serif">Хронологія розвитку Кіцманя</h2>
+          <div class="title-accent-line"></div>
+          <p class="section-description">
+            Від першої писемної згадки молдавського господаря до культурного розквіту та сучасної європейської громади Буковини.
+          </p>
+        </div>
+
+        <div class="timeline-interactive">
+          <div class="timeline-tabs" role="tablist" aria-label="Епохи розвитку Кіцманя" id="timeline-tablist"></div>
+
+          <article class="timeline-card" id="timeline-active-card">
+            <div class="timeline-card-meta">
+              <span class="timeline-year-big" id="tl-year">1413</span>
+              <span class="timeline-era-badge" id="tl-era">Перші згадки</span>
+            </div>
+            <h3 class="timeline-card-title" id="tl-title">Перша грамота Олександра Доброго</h3>
+            <p class="timeline-card-text" id="tl-text">
+              6 червня 1413 року господар Молдавського князівства Олександр Добрий підписав грамоту, у якій село над Совицею вперше названо «Коцмань».
+            </p>
+            <div class="timeline-card-footer" id="tl-footer"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="route-section" id="day-route" aria-labelledby="route-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">ТУРИСТИЧНИЙ ПУТІВНИК</span>
+          <h2 id="route-heading" class="section-title-serif">Пішохідний маршрут «Кіцмань за 1 день»</h2>
+          <div class="title-accent-line"></div>
+          <p class="section-description">
+            Оптимальний пішохідний маршрут середмістям Кіцманя: 7 знакових точок від автостанції та міської ради до Свято-Миколаївської церкви, музею й костелу (~1,8 км). Натисніть будь-який пункт, щоб відкрити його на карті.
+          </p>
+        </div>
+
+        <div class="route-grid" id="route-steps-grid"></div>
+      </div>
+    </section>
+
+    <section class="heritage-pages-section" id="heritage-pages" aria-labelledby="heritage-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">ОКРЕМІ СТОРІНКИ ПОРТАЛУ • ОСВІТА, МУЗЕЙ, ПОСТАТІ Й СВЯТИНІ</span>
+          <h2 id="heritage-heading" class="section-title-serif">Ліцей, Музей, «Писанка», Івасюки та Духовність</h2>
+          <div class="title-accent-line"></div>
+          <p class="section-description">
+            Переходьте на тематичні сторінки порталу, присвячені ОЗ «Кіцманський ліцей», Історико-краєзнавчому музею, фольклорному дуету «Писанка», родині Івасюків та храмам Кіцманя.
+          </p>
+        </div>
+
+        <div class="heritage-grid heritage-grid--five">
+          <article class="heritage-card">
+            <a href="ліцей.html" class="heritage-card-media">
+              <img src="images/kitsman-lyceum-real.jpg" alt="Фасад чотириповерхового ОЗ «Кіцманський ліцей» на вул. Миколайчука, 5" loading="lazy">
+              <span class="heritage-card-tag">Окрема сторінка • Школа</span>
+            </a>
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Вул. Івана Миколайчука, 5</span>
+              <h3 class="heritage-card-title">ОЗ «Кіцманський ліцей»</h3>
+              <p class="heritage-card-desc">
+                Головний опорний заклад освіти Кіцманя (кол. СШ №1): чотириповерховий корпус із двома фронтонами та 3D-модель будівлі.
+              </p>
+              <a href="ліцей.html" class="heritage-card-btn">Відкрити сторінку ліцею →</a>
+            </div>
+          </article>
+
+          <article class="heritage-card">
+            <a href="музей.html" class="heritage-card-media">
+              <img src="images/museum-hero-savchuk.jpg" alt="Експонати Кіцманського історико-краєзнавчого музею на вул. Незалежності, 55" loading="lazy">
+              <span class="heritage-card-tag">Окрема сторінка • Музей</span>
+            </a>
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Вул. Незалежності, 55 • 2 860 експонатів</span>
+              <h3 class="heritage-card-title">Краєзнавчий музей</h3>
+              <p class="heritage-card-desc">
+                «Кросна», рояль родини Ростоцьких, грамофон 1940 р., особисті речі В. Івасюка, артефакти зі Сходу й 10 топ-експонатів.
+              </p>
+              <a href="музей.html" class="heritage-card-btn">Відкрити сторінку музею →</a>
+            </div>
+          </article>
+
+          <article class="heritage-card">
+            <a href="писанка.html" class="heritage-card-media">
+              <img src="images/tsymbaly-folk.jpg" alt="Цимбали та буковинська пісенна традиція фольклорного дуету «Писанка»" loading="lazy">
+              <span class="heritage-card-tag">Окрема сторінка • Фольклор</span>
+            </a>
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Оксана Савчук та Іван Кавацюк</span>
+              <h3 class="heritage-card-title">Фольклорний дует «Писанка»</h3>
+              <p class="heritage-card-desc">
+                Легендарний тандем Народних артистів України, заснований 1990 року після фестивалю «Червона рута».
+              </p>
+              <a href="писанка.html" class="heritage-card-btn">Відкрити сторінку дуету →</a>
+            </div>
+          </article>
+
+          <article class="heritage-card">
+            <a href="івасюки.html" class="heritage-card-media">
+              <img src="images/kitsman-museum-expo.jpg" alt="Експозиція Михайла та Володимира Івасюків у Кіцманському музеї" loading="lazy">
+              <span class="heritage-card-tag">Окрема сторінка • Батько й син</span>
+            </a>
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Михайло (1917–1995) та Володимир (1949–1979)</span>
+              <h3 class="heritage-card-title">Михайло та Володимир Івасюки</h3>
+              <p class="heritage-card-desc">
+                Спільна сторінка про батька-письменника й фольклориста та сина-композитора з інтерактивною 3D-скульптурою.
+              </p>
+              <a href="івасюки.html" class="heritage-card-btn">Відкрити спільну сторінку →</a>
+            </div>
+          </article>
+
+          <article class="heritage-card">
+            <a href="духовність.html" class="heritage-card-media">
+              <img src="images/mykolaiv-church-courtyard.jpg" alt="Свято-Миколаївська церква та святині Кіцманя" loading="lazy">
+              <span class="heritage-card-tag">Окрема сторінка • Храми</span>
+            </a>
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Сакральна спадщина й світлини церков</span>
+              <h3 class="heritage-card-title">Духовність Кіцманя</h3>
+              <p class="heritage-card-desc">
+                Свято-Миколаївська церква (1876 р.), Костел Матері Божої Цариці (1826 р.), храм Юрія Переможця ПЦУ та церква Петра і Павла УГКЦ.
+              </p>
+              <a href="духовність.html" class="heritage-card-btn">Відкрити сторінку духовності →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="models3d-section" id="models-3d" aria-labelledby="models3d-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">ІНТЕРАКТИВНА ВІЗУАЛІЗАЦІЯ • WEBGL 3D</span>
+          <h2 id="models3d-heading" class="section-title-serif">3D-моделі: Володимир Івасюк та Кіцманський ліцей</h2>
+          <div class="title-accent-line"></div>
+          <p class="section-description">
+            Досліджуйте об’ємні тривимірні моделі на 360° просто у браузері: бронзову постать Володимира Івасюка в повний зріст на гранітному камені та деталізовану будівлю ОЗ «Кіцманський ліцей».
+          </p>
+        </div>
+
+        <div class="models3d-grid">
+          <div class="model3d-card" data-3d-scene="ivasyuk">
+            <div class="model3d-header">
+              <div>
+                <span class="model3d-kicker">Пам’ятник у повний зріст • Патинована бронза</span>
+                <h3 class="model3d-title">3D-модель Володимира Івасюка</h3>
+              </div>
+              <a href="івасюки.html" class="btn btn-outline btn-sm">Сторінка Івасюків →</a>
+            </div>
+            <div class="model3d-canvas-wrap" aria-label="Інтерактивна 3D-модель Володимира Івасюка"></div>
+            <div class="model3d-controls-bar">
+              <div class="model3d-presets" role="group" aria-label="Ракурси 3D-моделі Івасюка"></div>
+              <div class="model3d-tools">
+                <button type="button" class="model3d-tool-btn" data-action="autorotate" aria-pressed="true">Автообертання ↻</button>
+                <button type="button" class="model3d-tool-btn" data-action="toggle-style" aria-pressed="false">Стиль: ZBrush Скульпт</button>
+                <button type="button" class="model3d-tool-btn" data-action="reset">Скинути ракурс</button>
+              </div>
+              <p class="model3d-hint">Затисніть ліву кнопку миші або доторкніться, щоб крутити 3D-модель на 360°; коліщатко — масштаб.</p>
+            </div>
+          </div>
+
+          <div class="model3d-card" data-3d-scene="lyceum">
+            <div class="model3d-header">
+              <div>
+                <span class="model3d-kicker">Архітектура • Вул. І. Миколайчука, 5</span>
+                <h3 class="model3d-title">3D-модель ОЗ «Кіцманський ліцей»</h3>
+              </div>
+              <a href="ліцей.html" class="btn btn-outline btn-sm">Сторінка ліцею →</a>
+            </div>
+            <div class="model3d-canvas-wrap" aria-label="Інтерактивна 3D-модель Кіцманського ліцею"></div>
+            <div class="model3d-controls-bar">
+              <div class="model3d-presets" role="group" aria-label="Ракурси 3D-моделі ліцею"></div>
+              <div class="model3d-tools">
+                <button type="button" class="model3d-tool-btn" data-action="autorotate" aria-pressed="true">Автообертання ↻</button>
+                <button type="button" class="model3d-tool-btn" data-action="toggle-style" aria-pressed="false">Вечірнє світло у вікнах</button>
+                <button type="button" class="model3d-tool-btn" data-action="reset">Скинути ракурс</button>
+              </div>
+              <p class="model3d-hint">Розглядайте 4-поверховий корпус, двоскатні трикутні фронтони, сходи та прапор на 360°.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal-dialog" id="fav-modal" aria-labelledby="fav-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="fav-modal-title" class="modal-title">Мої збережені локації</h3>
+        <button type="button" class="modal-close-btn" id="close-fav-modal" aria-label="Закрити вікно збережених місць">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="fav-empty-msg" class="fav-empty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C48B74" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <p>У вас ще немає збережених місць.</p>
+          <span class="hint">Відкривайте пам’ятки на карті та тисніть «Зберегти в обране ♡», щоб створити свій туристичний список.</span>
+        </div>
+        <ul class="fav-list" id="fav-items-list"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal-dialog" id="search-modal" aria-labelledby="search-modal-title">
+    <div class="modal-content modal-content--search">
+      <div class="modal-header">
+        <h3 id="search-modal-title" class="modal-title">Пошук по місту Кіцмань</h3>
+        <button type="button" class="modal-close-btn" id="close-search-modal" aria-label="Закрити вікно пошуку">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="search-input-wrap">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="search-input" class="search-input" placeholder="Введіть назву, вулицю або ключове слово (Івасюк, музей, церква...)" autocomplete="off">
+        </div>
+        <div class="search-results-wrap" id="search-results"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal-dialog" id="gmaps-api-dialog" aria-labelledby="api-dialog-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="api-dialog-title" class="modal-title">Налаштування Google Maps API (Pegman Pro)</h3>
+        <button type="button" class="modal-close-btn" id="close-api-dialog" aria-label="Закрити">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Сайт за замовчуванням уже працює <strong>безкоштовно та без жодних ключів</strong> (Leaflet + Esri World Street Map + вбудований перегляд вулиць Google 360° + плаваюча міні-карта з Pegman).
+        </p>
+        <p>
+          Якщо ви бажаєте активувати офіційний нативний рушій Google Maps JavaScript API (повний StreetViewPanorama із дорожніми стрілками), введіть ключ або безкоштовний <a href="https://mapsplatform.google.com/maps-demo-key?utm_campaign=gmp_git_agentskills_v1" target="_blank" rel="noopener">Maps Demo Key</a>:
+        </p>
+        <div class="form-group">
+          <label for="gmaps-key-input">Ключ Google Maps Platform:</label>
+          <input type="text" id="gmaps-key-input" class="form-control" placeholder="AIzaSy..." autocomplete="off">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="save-api-key-btn">Зберегти та активувати</button>
+          <button type="button" class="btn btn-outline" id="clear-api-key-btn">Скинути ключ</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="cookie-banner" id="cookie-banner">
+    <div class="container cookie-inner">
+      <p class="cookie-text">
+        Ми використовуємо cookie-файли, щоб забезпечити найкращий досвід користування туристичним порталом та запам'ятовувати збережені локації. Завжди раді бачити вас у Кіцмані!
+      </p>
+      <button type="button" class="cookie-accept-btn" id="cookie-accept-btn">Зрозуміло</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col-brand">
+        <div class="footer-brand">
+          <span class="footer-brand-title">Go Kitsman</span>
+          <span class="footer-brand-sub">Офіційний туристичний гід містом Кіцмань</span>
+        </div>
+        <p class="footer-desc">
+          Кіцмань — перлина буковинського краю, батьківщина Володимира Івасюка та місто з понад 600-літньою історією. Створено з повагою та любов’ю до рідного краю.
+        </p>
+      </div>
+
+      <div class="footer-col-links">
+        <h4 class="footer-heading">НАВІГАЦІЯ</h4>
+        <ul class="nav-links-footer">
+          <li><a href="#hero-slider-section">Головна</a></li>
+          <li><a href="#map-explorer">Інтерактивна карта</a></li>
+          <li><a href="ліцей.html">ОЗ «Кіцманський ліцей»</a></li>
+          <li><a href="музей.html">Краєзнавчий музей</a></li>
+          <li><a href="писанка.html">Фольклорний дует «Писанка»</a></li>
+          <li><a href="івасюки.html">Михайло та Володимир Івасюки</a></li>
+          <li><a href="духовність.html">Духовність Кіцманя</a></li>
+          <li><a href="про_мене.html">Про мене</a></li>
+          <li><a href="#models-3d">3D-моделі Кіцманя</a></li>
+          <li><a href="#day-route">Маршрут на один день</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col-contacts">
+        <h4 class="footer-heading">ДОВІДКА ДЛЯ ТУРИСТА</h4>
+        <p>Чернівецька область, Чернівецький район, м. Кіцмань</p>
+        <p>Відстань від Чернівців: ~25 км (автошлях М19 / E85)</p>
+        <p class="footer-credits">
+          Фотоматеріали: Wikimedia Commons (CC BY-SA), архівні світлини міста. Відео: TimePRO.TV.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2026 Go Kitsman. Усі права захищено.</span>
+        <span>Буковина • Україна</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
